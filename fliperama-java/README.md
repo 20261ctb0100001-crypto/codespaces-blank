@@ -35,6 +35,7 @@ O script entra na pasta do projeto, compila os arquivos com `javac -Xlint:all *.
 
 - `Fliperama.java`: classe principal, menu, jogos, cadastro, gerenciamento, ranking e persistência dos dados.
 - `Jogador.java`: classe que representa cada jogador e guarda seu apelido e a quantidade de partidas.
+- `executar.sh`: compila, inicia o programa e remove os arquivos `.class` ao encerrar.
 - `.gitignore`: evita que os arquivos compilados `.class` sejam enviados ao Git.
 - `README.md`: documentação do projeto.
 
