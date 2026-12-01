@@ -85,4 +85,4 @@ O operador `==` compara se duas variáveis de referência apontam para o mesmo o
 
 ## 9. Uso de ferramentas de apoio
 
-O ChatGPT foi utilizado como ferramenta de apoio na revisão do código e na organização desta documentação. O funcionamento do programa foi compilado e iniciado no ambiente de desenvolvimento; os testes das opções do menu devem ser conferidos pelo estudante.
+Uma ferramenta de inteligência artificial (IA) foi utilizada como apoio na revisão do código e na organização desta documentação. O funcionamento do programa foi compilado e iniciado no ambiente de desenvolvimento; os testes das opções do menu devem ser conferidos pelo estudante.
