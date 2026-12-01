@@ -2,14 +2,21 @@
  * Disciplina: 2026-PCAP
  * Projeto   : MeuApp v5.0 - o Fliperama em Java (Aula 33)
  * Autor     : Rafael Glinski de Oliveira
- * LIAC      : Menu validado com Scanner, metodos auxiliares e um laco
- *             que continua ate a opcao 0.
+ * LIAC      : Menu validado e cadastro em uma lista de fichas Jogador,
+ *             com apelido e partidas guardados juntos.
  */
+import java.util.ArrayList;
 import java.util.Scanner;
+
+class Jogador {
+    String apelido;
+    int partidas;
+}
 
 public class Fliperama {
     static final String DONO = "Rafael Glinski de Oliveira";
     static Scanner teclado = new Scanner(System.in);
+    static ArrayList<Jogador> jogadores = new ArrayList<>();
 
     static void linha() {
         System.out.println("========================================");
@@ -41,6 +48,51 @@ public class Fliperama {
         return numero;
     }
 
+    static String lerTexto(String mensagem) {
+        System.out.print(mensagem + ": ");
+        return teclado.nextLine().trim();
+    }
+
+    static int buscar(ArrayList<Jogador> jogadores, String procurado) {
+        for (int i = 0; i < jogadores.size(); i++) {
+            if (jogadores.get(i).apelido.equals(procurado)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    static void cadastrar() {
+        titulo("NOVO JOGADOR");
+        String apelido = lerTexto("Apelido");
+        if (apelido.isEmpty()) {
+            System.out.println("O apelido nao pode ficar vazio.");
+            return;
+        }
+        if (buscar(jogadores, apelido) != -1) {
+            System.out.println("Esse apelido ja esta cadastrado.");
+            return;
+        }
+        Jogador novo = new Jogador();
+        novo.apelido = apelido;
+        novo.partidas = 0;
+        jogadores.add(novo);
+        System.out.println("Jogador " + novo.apelido + " cadastrado.");
+    }
+
+    static void listar() {
+        titulo("JOGADORES CADASTRADOS");
+        if (jogadores.size() == 0) {
+            System.out.println("Nenhum jogador cadastrado ainda.");
+        } else {
+            for (int i = 0; i < jogadores.size(); i++) {
+                Jogador jogador = jogadores.get(i);
+                System.out.println((i + 1) + ". " + jogador.apelido
+                        + " | " + jogador.partidas + " partidas");
+            }
+        }
+    }
+
     static void mostrarMenu() {
         linha();
         System.out.println("   FLIPERAMA DO " + DONO);
@@ -60,9 +112,9 @@ public class Fliperama {
             if (opcao == 1) {
                 System.out.println("O jogo entra na Fase 3.");
             } else if (opcao == 2) {
-                System.out.println("O cadastro entra na Fase 2.");
+                cadastrar();
             } else if (opcao == 3) {
-                System.out.println("A lista entra na Fase 2.");
+                listar();
             }
         } while (opcao != 0);
 
