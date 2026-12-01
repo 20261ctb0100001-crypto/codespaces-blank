@@ -93,6 +93,7 @@ public class Fliperama {
                         + " | " + jogador.partidas + " partidas");
             }
         }
+        System.out.println("Total de jogadores: " + jogadores.size());
     }
 
     static void jogarAdivinhe() {
