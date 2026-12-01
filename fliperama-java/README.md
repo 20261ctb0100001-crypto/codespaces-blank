@@ -15,15 +15,21 @@ O projeto utiliza recursos da biblioteca padrão do Java e não precisa de bibli
 
 ## 3. Como executar
 
-Abra o terminal na pasta principal do repositório e execute estes comandos, um por vez:
+Para executar o Fliperama e apagar automaticamente os arquivos `.class` ao sair do jogo, use o script `executar.sh`.
+
+**Se o terminal estiver na pasta principal do repositório**, execute:
 
 ```bash
-cd fliperama-java
-javac -Xlint:all *.java
-java Fliperama
+bash fliperama-java/executar.sh
 ```
 
-O comando `cd fliperama-java` entra na pasta do projeto. O comando `javac -Xlint:all *.java` compila os arquivos Java. Se a compilação terminar sem erros, `java Fliperama` inicia o menu do jogo. Esse é o procedimento usado para executar o projeto a partir da pasta principal do repositório.
+**Se o terminal já estiver dentro da pasta `fliperama-java`**, execute:
+
+```bash
+bash executar.sh
+```
+
+O script entra na pasta do projeto, compila os arquivos com `javac -Xlint:all *.java`, inicia o programa com `java Fliperama` e remove os arquivos `.class` automaticamente quando o programa termina, inclusive se a compilação apresentar erro.
 
 ## 4. Arquivos do projeto
 
