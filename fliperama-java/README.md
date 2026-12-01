@@ -71,6 +71,10 @@ apelido,partidas
 
 Os dados são salvos após alterações nos jogadores e partidas, e também ao escolher a opção **0 — Salvar e sair**. O arquivo é criado na pasta de trabalho em que o programa é executado.
 
-## 8. Uso de ferramentas de apoio
+## 8. Comparação entre `==` e `equals()`
+
+O operador `==` compara se duas variáveis de referência apontam para o mesmo objeto. Para comparar o conteúdo dos apelidos (`String`), o programa utiliza `equals()`, que verifica se os textos possuem os mesmos caracteres. Por isso, a busca de jogadores usa `jogadores.get(i).apelido.equals(procurado)`.
+
+## 9. Uso de ferramentas de apoio
 
 O ChatGPT foi utilizado como ferramenta de apoio na revisão do código e na organização desta documentação. O funcionamento do programa foi compilado e iniciado no ambiente de desenvolvimento; os testes das opções do menu devem ser conferidos pelo estudante.
