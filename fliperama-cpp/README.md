@@ -28,14 +28,17 @@ A compilacao deve terminar sem avisos ou erros. O executavel `fliperama` e gerad
 
 ## 4. C x C++: o que mudou
 
-| O que | Na versao em C | Na versao em C++ |
+| Operacao | Arquivo C: `fliperama.c` | Arquivo C++: `fliperama.cpp` |
 |---|---|---|
-| Guardar jogadores | Arrays de caracteres com tamanho definido por `CAPACIDADE` | `vector<string>` que pode crescer com `push_back` |
-| Guardar partidas | Array de inteiros separado | `vector<int>` paralelo aos apelidos |
-| Comparar apelidos | `strcmp(apelidos[i], procurado) == 0` | `apelidos[i] == procurado` |
-| Copiar/guardar apelido | `strcpy(apelidos[*qtd], nome)` | `apelidos.push_back(novo)` |
-| Passar quantidade/listas | Ponteiro como `int *qtd` | Referencias aos vectors com `&` |
-| Ler e gravar CSV | `FILE*`, `fopen`, `fprintf` e `fscanf` | `ifstream` e `ofstream` |
+| Buscar/comparar apelido | linhas 39–42: funcao `buscar` com `strcmp` | linhas 74–78: funcao `buscar` com `==` para comparar strings |
+| Cadastrar jogador | linhas 139–164: funcao `cadastrar`; grava com `strcpy` na linha 160 | linhas 131–148: funcao `cadastrar`; adiciona com `push_back` nas linhas 144–145 |
+| Listar jogadores | linha 167: inicio de `listar` | linha 151: inicio de `listar` |
+| Excluir jogador | linha 181: inicio de `excluir` | linha 165: inicio de `excluir` |
+| Salvar CSV | linhas 125–136: funcao `salvar`, usando `fopen` e `fprintf` | linhas 84–97: funcao `salvar`, usando `ofstream` |
+| Carregar CSV | linha 92: inicio de `carregar`, usando `fopen` | linha 98: inicio de `carregar`, usando `ifstream` |
+| Ranking | Esta versao C nao possui a funcao `ranking` | linha 462: inicio de `ranking` |
+
+Os numeros indicam onde cada funcao ou operacao aparece nas versoes atuais dos arquivos deste repositorio. Se o codigo for alterado, as linhas podem mudar.
 
 Na versao C++, os dois vectors precisam manter a mesma posicao para que cada apelido continue associado ao numero correto de partidas.
 
