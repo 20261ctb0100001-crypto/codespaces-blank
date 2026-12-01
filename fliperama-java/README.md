@@ -15,14 +15,26 @@ O projeto utiliza recursos da biblioteca padrão do Java e não precisa de bibli
 
 ## 3. Como executar
 
-Abra o terminal nesta pasta (`fliperama-java`) e execute:
+### Se você abriu o terminal na pasta principal do repositório
+
+Copie e execute estes comandos, um por vez:
+
+```bash
+cd fliperama-java
+javac -Xlint:all *.java
+java Fliperama
+```
+
+### Se o terminal já estiver dentro da pasta `fliperama-java`
+
+Não execute o comando `cd`. Digite somente:
 
 ```bash
 javac -Xlint:all *.java
 java Fliperama
 ```
 
-O primeiro comando compila os arquivos Java. O segundo inicia o programa. Se a compilação terminar sem mensagens de erro, execute o segundo comando.
+O comando `javac` compila os arquivos Java. Se a compilação terminar sem erros, o comando `java Fliperama` inicia o menu do jogo. Para jogar novamente depois de fechar o programa, execute os comandos de compilação e inicialização outra vez.
 
 ## 4. Arquivos do projeto
 
