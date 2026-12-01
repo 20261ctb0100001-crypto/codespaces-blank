@@ -9,10 +9,6 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
-class Jogador {
-    String apelido;
-    int partidas;
-}
 
 public class Fliperama {
     static final String DONO = "Rafael Glinski de Oliveira";
