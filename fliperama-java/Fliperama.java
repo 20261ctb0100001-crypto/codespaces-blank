@@ -2,10 +2,11 @@
  * Disciplina: 2026-PCAP
  * Projeto   : MeuApp v5.0 - o Fliperama em Java (Aula 33)
  * Autor     : Rafael Glinski de Oliveira
- * LIAC      : Menu validado e cadastro em uma lista de fichas Jogador,
- *             com apelido e partidas guardados juntos.
+ * LIAC      : Menu validado, cadastro com a classe Jogador e o Adivinhe
+ *             que procura o jogador e soma uma partida ao terminar.
  */
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
 
 class Jogador {
@@ -16,6 +17,7 @@ class Jogador {
 public class Fliperama {
     static final String DONO = "Rafael Glinski de Oliveira";
     static Scanner teclado = new Scanner(System.in);
+    static Random sorteio = new Random();
     static ArrayList<Jogador> jogadores = new ArrayList<>();
 
     static void linha() {
@@ -93,6 +95,36 @@ public class Fliperama {
         }
     }
 
+    static void jogarAdivinhe() {
+        titulo("ADIVINHE O NUMERO");
+        String quem = lerTexto("Quem vai jogar");
+        int posicao = buscar(jogadores, quem);
+        if (posicao == -1) {
+            System.out.println("Cadastre esse apelido antes de jogar.");
+            return;
+        }
+
+        int segredo = sorteio.nextInt(100) + 1;
+        int tentativas = 0;
+        int palpite;
+        System.out.println("Pensei em um numero de 1 a 100.");
+
+        do {
+            palpite = lerNumero("Seu palpite", 1, 100);
+            tentativas++;
+            if (palpite < segredo) {
+                System.out.println("Maior!");
+            } else if (palpite > segredo) {
+                System.out.println("Menor!");
+            }
+        } while (palpite != segredo);
+
+        System.out.println("Acertou em " + tentativas + " tentativa(s), "
+                + quem + "!");
+        Jogador jogador = jogadores.get(posicao);
+        jogador.partidas++;
+    }
+
     static void mostrarMenu() {
         linha();
         System.out.println("   FLIPERAMA DO " + DONO);
@@ -110,7 +142,7 @@ public class Fliperama {
             mostrarMenu();
             opcao = lerNumero("Sua escolha", 0, 3);
             if (opcao == 1) {
-                System.out.println("O jogo entra na Fase 3.");
+                jogarAdivinhe();
             } else if (opcao == 2) {
                 cadastrar();
             } else if (opcao == 3) {
