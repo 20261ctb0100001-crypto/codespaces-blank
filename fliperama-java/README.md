@@ -63,10 +63,10 @@ Para jogar, é necessário ter pelo menos um jogador cadastrado. O apelido infor
 
 O programa utiliza o arquivo `jogadores.csv` para guardar os cadastros. Ao iniciar, tenta carregar os dados desse arquivo. Se ele ainda não existir, o programa começa com a lista vazia.
 
-Cada linha do arquivo contém o apelido e a quantidade de partidas, separados por vírgula:
+Cada linha do arquivo contém o apelido e a quantidade de partidas, separados por vírgula. Por exemplo:
 
 ```csv
-apelido,partidas
+Rafael,3
 ```
 
 Os dados são salvos após alterações nos jogadores e partidas, e também ao escolher a opção **0 — Salvar e sair**. O arquivo é criado na pasta de trabalho em que o programa é executado.
