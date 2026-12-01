@@ -1,9 +1,10 @@
 /*
  * Disciplina: 2026-PCAP
  * Projeto   : MeuApp v5.0 - Fliperama em Java
- * Autor     : Rafael Glinski de Oliveira
- * LIAC      : Menu validado, classe Jogador, ArrayList, jogos,
- *             gerenciamento de jogadores e persistencia em CSV.
+ * DONO      : Rafael Glinski de Oliveira
+ * LIAC      : Valido as entradas do menu, cadastro e busca de jogadores
+ *             com ArrayList e equals(), registro partidas e salvo os dados
+ *             em CSV para manter os cadastros entre execucoes.
  */
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
