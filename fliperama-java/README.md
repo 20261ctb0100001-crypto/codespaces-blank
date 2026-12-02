@@ -1,85 +1,78 @@
 # Fliperama em Java — MeuApp v5.0
 
-## 1. Sobre o projeto
+## Sobre
 
-O Fliperama em Java é um programa de terminal desenvolvido para a disciplina **2026-PCAP**. Ele possui cinco jogos e permite cadastrar jogadores, consultar partidas, alterar e excluir cadastros e visualizar um ranking.
+Projeto de terminal da disciplina 2026-PCAP. O programa permite cadastrar jogadores, jogar, acompanhar partidas, alterar cadastros e consultar o ranking.
 
-**Autor:** Rafael Glinski de Oliveira
+**Autor do projeto:** Rafael Glinski de Oliveira
 
-## 2. Requisitos
+## Requisitos
 
-- JDK instalado.
-- Terminal com acesso aos comandos `java` e `javac`.
+- Java JDK instalado.
+- Comandos `java` e `javac` disponíveis no terminal.
 
-O projeto utiliza apenas recursos da biblioteca padrão do Java.
+O projeto usa somente a biblioteca padrão do Java.
 
-## 3. Como executar
+## Como executar
 
-Na pasta principal do repositório, execute:
+Na raiz do repositório:
 
 ```bash
 bash fliperama-java/executar.sh
 ```
 
-Se o terminal já estiver dentro da pasta `fliperama-java`, execute:
+Dentro da pasta `fliperama-java`:
 
 ```bash
 bash executar.sh
 ```
 
-O script compila os arquivos Java, inicia o programa e remove os arquivos `.class` ao terminar.
+O script compila os arquivos, inicia o programa e remove os arquivos `.class` ao encerrar.
 
-## 4. Arquivos
+## Arquivos
 
-- `Fliperama.java`: contém o menu, os jogos e as operações de cadastro, consulta, alteração, exclusão, ranking e salvamento.
-- `Jogador.java`: representa um jogador e guarda seu apelido e a quantidade de partidas.
-- `executar.sh`: compila e executa o programa.
-- `.gitignore`: impede o envio de arquivos compilados e de dados locais.
-- `README.md`: apresenta as instruções e explica o projeto.
+- `Fliperama.java`: menu, jogos, cadastro, consulta, alteração, exclusão, ranking e persistência.
+- `Jogador.java`: dados e operações básicas de cada jogador.
+- `executar.sh`: compilação e execução.
+- `.gitignore` (na raiz do repositório): ignora arquivos gerados e dados locais.
+- `README.md`: documentação.
 
-## 5. Opções do menu
+## Menu
 
-| Opção | O que faz |
+| Opção | Função |
 |---|---|
-| 1 — Adivinhe o Número | O jogador tenta acertar um número sorteado entre 1 e 100. |
-| 2 — Cadastrar jogador | Adiciona um apelido que ainda não esteja cadastrado. |
-| 3 — Listar jogadores | Mostra os apelidos, as partidas e o total de jogadores. |
-| 4 — Excluir jogador | Exclui um cadastro depois da confirmação. |
-| 5 — Cara ou Coroa | O jogador escolhe um lado da moeda e compara com o resultado sorteado. |
-| 6 — UNO simplificado | Jogo de cartas por cor ou número, contra o computador. |
-| 7 — Pedra, Papel e Tesoura | Disputa uma rodada contra o computador. |
-| 8 — Alterar apelido | Permite trocar o apelido de um jogador. |
-| 9 — Par ou Ímpar | O resultado depende da soma do número escolhido com o número do computador. |
-| 10 — Ranking | Mostra os jogadores ordenados pela quantidade de partidas. |
-| 0 — Salvar e sair | Salva os dados e encerra o programa. |
+| 1 | Adivinhe o Número |
+| 2 | Cadastrar jogador |
+| 3 | Listar jogadores |
+| 4 | Excluir jogador |
+| 5 | Cara ou Coroa |
+| 6 | UNO simplificado |
+| 7 | Pedra, Papel e Tesoura |
+| 8 | Alterar apelido |
+| 9 | Par ou Ímpar |
+| 10 | Ranking |
+| 0 | Salvar e sair |
 
 É necessário cadastrar um jogador antes de iniciar uma partida.
 
-## 6. Como os dados são organizados
+## Organização dos dados
 
-Os jogadores ficam em uma lista do tipo `ArrayList<Jogador>`. Cada objeto da classe `Jogador` possui:
+A lista de jogadores utiliza `ArrayList<Jogador>`. Cada jogador possui um apelido e a quantidade de partidas registradas. A classe `Jogador` oferece operações para registrar uma partida e trocar o apelido.
 
-- `apelido`: nome usado para identificar o jogador.
-- `partidas`: quantidade de partidas registradas.
+A busca de apelidos utiliza `equals()`, que compara o conteúdo dos textos. O método `size()` informa quantos jogadores estão cadastrados. O ranking organiza uma cópia da lista pela quantidade de partidas, sem mudar a ordem original dos cadastros.
 
-A busca compara os apelidos usando `equals()`. O método `size()` informa quantos jogadores existem na lista. O ranking usa uma cópia da lista para organizar os jogadores pela quantidade de partidas, sem alterar a ordem do cadastro original.
+## Salvamento
 
-## 7. Salvamento em CSV
+Os dados ficam no arquivo local `jogadores.csv`. O programa carrega os registros ao iniciar e salva as alterações durante a execução. Cada linha contém o apelido e o total de partidas, separados por vírgula.
 
-Os dados são guardados no arquivo `jogadores.csv`. Quando o programa inicia, ele tenta carregar os cadastros existentes. Ao cadastrar, alterar, excluir ou terminar uma partida, os dados são salvos novamente.
-
-Cada linha contém o apelido e a quantidade de partidas, separados por vírgula. Exemplo:
+Exemplo:
 
 ```csv
 Rafael,3
 ```
 
-O arquivo é criado na pasta em que o programa está sendo executado e não precisa ser enviado ao GitHub.
+O arquivo é criado na pasta de execução e não precisa ser enviado ao repositório.
 
-## 8. Diferença entre `==` e `equals()`
+## Apoio no desenvolvimento
 
-Em Java, `==` verifica se duas referências apontam para o mesmo objeto. Já `equals()` pode comparar o conteúdo dos objetos. Como a busca precisa comparar o texto dos apelidos, o programa usa `equals()`.
-
-## 9. Apoio utilizado
-
-Foram utilizadas ferramentas de apoio, incluindo inteligência artificial, durante a revisão e a organização do projeto. O estudante deve conhecer o código e conseguir explicar seu funcionamento.
+Ferramentas de apoio, incluindo inteligência artificial, foram utilizadas na revisão e reorganização do projeto.
