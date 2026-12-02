@@ -9,7 +9,7 @@ Projeto de terminal da disciplina 2026-PCAP. O programa permite cadastrar jogado
 ## Requisitos
 
 - Java JDK instalado.
-- Comandos `java` e `javac disponíveis no terminal.
+- Comandos `java` e `javac` disponíveis no terminal.
 
 O projeto usa somente a biblioteca padrão do Java.
 
@@ -34,7 +34,7 @@ O script compila os arquivos, inicia o programa e remove os arquivos `.class` ao
 - `Fliperama.java`: menu, jogos, cadastro, consulta, alteração, exclusão, ranking e persistência.
 - `Jogador.java`: dados e operações básicas de cada jogador.
 - `executar.sh`: compilação e execução.
-- `.gitignore`: ignora arquivos gerados e dados locais.
+- `.gitignore` (na raiz do repositório): ignora arquivos gerados e dados locais.
 - `README.md`: documentação.
 
 ## Menu
