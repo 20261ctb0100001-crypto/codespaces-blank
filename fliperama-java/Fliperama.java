@@ -123,9 +123,7 @@ public class Fliperama {
                 try {
                     int total = Integer.parseInt(dados[1].trim());
                     if (!nome.isEmpty() && total >= 0 && buscar(nome) == -1) {
-                        Jogador jogador = new Jogador();
-                        jogador.apelido = nome;
-                        jogador.partidas = total;
+                        Jogador jogador = new Jogador(nome, total);
                         jogadores.add(jogador);
                         carregados++;
                     }
@@ -152,9 +150,7 @@ public class Fliperama {
             System.out.println("Esse apelido ja esta cadastrado.");
             return;
         }
-        Jogador novo = new Jogador();
-        novo.apelido = apelido;
-        novo.partidas = 0;
+        Jogador novo = new Jogador(apelido, 0);
         jogadores.add(novo);
         salvar();
         System.out.println("Jogador cadastrado com sucesso!");
@@ -212,13 +208,13 @@ public class Fliperama {
             System.out.println("Apelido invalido ou ja cadastrado.");
             return;
         }
-        jogadores.get(posicao).apelido = novo;
+        jogadores.get(posicao).trocarApelido(novo);
         salvar();
         System.out.println("Apelido alterado com sucesso!");
     }
 
     private static void registrarPartida(int posicao) {
-        jogadores.get(posicao).partidas++;
+        jogadores.get(posicao).registrarPartida();
         salvar();
     }
 
