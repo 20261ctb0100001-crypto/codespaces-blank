@@ -2,87 +2,84 @@
 
 ## 1. Sobre o projeto
 
-O Fliperama em Java é um programa de terminal desenvolvido para a disciplina **2026-PCAP**. Ele reúne cinco jogos e recursos para cadastrar e gerenciar jogadores, acompanhar partidas e manter os dados salvos em um arquivo CSV.
+O Fliperama em Java é um programa de terminal desenvolvido para a disciplina **2026-PCAP**. Ele possui cinco jogos e permite cadastrar jogadores, consultar partidas, alterar e excluir cadastros e visualizar um ranking.
 
 **Autor:** Rafael Glinski de Oliveira
 
 ## 2. Requisitos
 
-- JDK (Java Development Kit) instalado.
-- Terminal ou ambiente de desenvolvimento com acesso ao compilador `javac`.
+- JDK instalado.
+- Terminal com acesso aos comandos `java` e `javac`.
 
-O projeto utiliza recursos da biblioteca padrão do Java e não precisa de bibliotecas externas.
+O projeto utiliza apenas recursos da biblioteca padrão do Java.
 
 ## 3. Como executar
 
-Para executar o Fliperama e apagar automaticamente os arquivos `.class` ao sair do jogo, use o script `executar.sh`.
-
-**Se o terminal estiver na pasta principal do repositório**, execute:
+Na pasta principal do repositório, execute:
 
 ```bash
 bash fliperama-java/executar.sh
 ```
 
-**Se o terminal já estiver dentro da pasta `fliperama-java`**, execute:
+Se o terminal já estiver dentro da pasta `fliperama-java`, execute:
 
 ```bash
 bash executar.sh
 ```
 
-O script entra na pasta do projeto, compila os arquivos com `javac -Xlint:all *.java`, inicia o programa com `java Fliperama` e remove os arquivos `.class` automaticamente quando o programa termina, inclusive se a compilação apresentar erro.
+O script compila os arquivos Java, inicia o programa e remove os arquivos `.class` ao terminar.
 
-## 4. Arquivos do projeto
+## 4. Arquivos
 
-- `Fliperama.java`: classe principal, menu, jogos, cadastro, gerenciamento, ranking e persistência dos dados.
-- `Jogador.java`: classe que representa cada jogador e guarda seu apelido e a quantidade de partidas.
-- `executar.sh`: compila, inicia o programa e remove os arquivos `.class` ao encerrar.
-- `.gitignore`: evita que os arquivos compilados `.class` sejam enviados ao Git.
-- `README.md`: documentação do projeto.
+- `Fliperama.java`: contém o menu, os jogos e as operações de cadastro, consulta, alteração, exclusão, ranking e salvamento.
+- `Jogador.java`: representa um jogador e guarda seu apelido e a quantidade de partidas.
+- `executar.sh`: compila e executa o programa.
+- `.gitignore`: impede o envio de arquivos compilados e de dados locais.
+- `README.md`: apresenta as instruções e explica o projeto.
 
-## 5. Menu e funcionalidades
+## 5. Opções do menu
 
-| Opção | Funcionalidade |
+| Opção | O que faz |
 |---|---|
-| 1 | **Adivinhe o Número:** o programa sorteia um número de 1 a 100; o jogador tenta acertar e recebe dicas para escolher um número maior ou menor. |
-| 2 | **Cadastrar jogador:** cadastra um apelido; não aceita apelido vazio, com vírgula ou já utilizado. |
-| 3 | **Listar jogadores:** exibe os jogadores cadastrados, suas quantidades de partidas e o total de jogadores. |
-| 4 | **Excluir jogador:** permite escolher um jogador e pede confirmação antes de excluir. |
-| 5 | **Cara ou Coroa:** o jogador escolhe um lado da moeda e disputa uma rodada contra o sorteio. |
-| 6 | **UNO simplificado:** jogo contra o computador com cartas de quatro cores e números de 0 a 9. É possível jogar uma carta compatível pela cor ou pelo número, comprar cartas ou sair; a partida tem limite de 20 rodadas. |
-| 7 | **Pedra, Papel e Tesoura:** o jogador escolhe uma opção e disputa uma rodada contra o computador. |
-| 8 | **Alterar apelido:** permite selecionar um jogador e trocar seu apelido, sem duplicar o de outro cadastro. |
-| 9 | **Par ou Ímpar:** o jogador escolhe par ou ímpar e um número de 0 a 10; o resultado é definido pela soma com o número sorteado para o computador. |
-| 10 | **Ranking:** apresenta os jogadores em ordem decrescente de partidas registradas. |
-| 0 | **Salvar e sair:** salva os dados e encerra o programa. |
+| 1 — Adivinhe o Número | O jogador tenta acertar um número sorteado entre 1 e 100. |
+| 2 — Cadastrar jogador | Adiciona um apelido que ainda não esteja cadastrado. |
+| 3 — Listar jogadores | Mostra os apelidos, as partidas e o total de jogadores. |
+| 4 — Excluir jogador | Exclui um cadastro depois da confirmação. |
+| 5 — Cara ou Coroa | O jogador escolhe um lado da moeda e compara com o resultado sorteado. |
+| 6 — UNO simplificado | Jogo de cartas por cor ou número, contra o computador. |
+| 7 — Pedra, Papel e Tesoura | Disputa uma rodada contra o computador. |
+| 8 — Alterar apelido | Permite trocar o apelido de um jogador. |
+| 9 — Par ou Ímpar | O resultado depende da soma do número escolhido com o número do computador. |
+| 10 — Ranking | Mostra os jogadores ordenados pela quantidade de partidas. |
+| 0 — Salvar e sair | Salva os dados e encerra o programa. |
 
-Para jogar, é necessário ter pelo menos um jogador cadastrado. O apelido informado ao iniciar um jogo deve corresponder a um cadastro existente.
+É necessário cadastrar um jogador antes de iniciar uma partida.
 
-## 6. Organização do código
+## 6. Como os dados são organizados
 
-- Os jogadores são armazenados em uma coleção `ArrayList<Jogador>`.
-- A classe `Jogador` mantém os atributos `apelido` e `partidas`.
-- A busca de jogadores compara os apelidos com `equals()`.
-- O método `size()` é utilizado para consultar a quantidade de jogadores.
-- A entrada de números é validada antes de ser utilizada.
-- As partidas concluídas atualizam o contador do jogador.
-- O ranking utiliza uma cópia da lista para ordenar os jogadores pela quantidade de partidas.
+Os jogadores ficam em uma lista do tipo `ArrayList<Jogador>`. Cada objeto da classe `Jogador` possui:
 
-## 7. Salvamento dos dados (CSV)
+- `apelido`: nome usado para identificar o jogador.
+- `partidas`: quantidade de partidas registradas.
 
-O programa utiliza o arquivo `jogadores.csv` para guardar os cadastros. Ao iniciar, tenta carregar os dados desse arquivo. Se ele ainda não existir, o programa começa com a lista vazia.
+A busca compara os apelidos usando `equals()`. O método `size()` informa quantos jogadores existem na lista. O ranking usa uma cópia da lista para organizar os jogadores pela quantidade de partidas, sem alterar a ordem do cadastro original.
 
-Cada linha do arquivo contém o apelido e a quantidade de partidas, separados por vírgula. Por exemplo:
+## 7. Salvamento em CSV
+
+Os dados são guardados no arquivo `jogadores.csv`. Quando o programa inicia, ele tenta carregar os cadastros existentes. Ao cadastrar, alterar, excluir ou terminar uma partida, os dados são salvos novamente.
+
+Cada linha contém o apelido e a quantidade de partidas, separados por vírgula. Exemplo:
 
 ```csv
 Rafael,3
 ```
 
-Os dados são salvos após alterações nos jogadores e partidas, e também ao escolher a opção **0 — Salvar e sair**. O arquivo é criado na pasta de trabalho em que o programa é executado.
+O arquivo é criado na pasta em que o programa está sendo executado e não precisa ser enviado ao GitHub.
 
-## 8. Comparação entre `==` e `equals()`
+## 8. Diferença entre `==` e `equals()`
 
-O operador `==` compara se duas variáveis de referência apontam para o mesmo objeto. Para comparar o conteúdo dos apelidos (`String`), o programa utiliza `equals()`, que verifica se os textos possuem os mesmos caracteres. Por isso, a busca de jogadores usa `jogadores.get(i).apelido.equals(procurado)`.
+Em Java, `==` verifica se duas referências apontam para o mesmo objeto. Já `equals()` pode comparar o conteúdo dos objetos. Como a busca precisa comparar o texto dos apelidos, o programa usa `equals()`.
 
-## 9. Uso de ferramentas de apoio
+## 9. Apoio utilizado
 
-Uma ferramenta de inteligência artificial (IA) foi utilizada como apoio na revisão do código e na organização desta documentação. O funcionamento do programa foi compilado e iniciado no ambiente de desenvolvimento; os testes das opções do menu devem ser conferidos pelo estudante.
+Foram utilizadas ferramentas de apoio, incluindo inteligência artificial, durante a revisão e a organização do projeto. O estudante deve conhecer o código e conseguir explicar seu funcionamento.
