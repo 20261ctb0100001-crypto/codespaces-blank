@@ -6,8 +6,6 @@ Este é o Fliperama que comecei a fazer em C e depois adaptei para C++. Ele func
 
 Os jogos disponíveis são Adivinhe o Número, Cara ou Coroa, UNO simplificado, Pedra, Papel e Tesoura e Par ou Ímpar. O programa também guarda a quantidade de partidas de cada jogador e mostra um ranking.
 
-Usei o ChatGPT como apoio para tirar dúvidas, revisar partes do código e organizar este README. Mesmo com essa ajuda, preciso entender o que cada parte faz e conseguir explicar o funcionamento do programa.
-
 ## 2. Como executar
 
 Entre na pasta \`fliperama-cpp\` e compile com:
