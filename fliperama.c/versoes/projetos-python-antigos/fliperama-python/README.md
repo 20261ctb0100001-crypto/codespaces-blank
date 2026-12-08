@@ -1,34 +1,27 @@
 # Fliperama do Rafael — versão anterior em Python
 
-Esta é uma versão antiga do Fliperama, desenvolvida em Python para a disciplina PCAP, no 1º ano do Técnico em Informática do IFPR. Ela foi preservada para consulta e histórico; não é a versão atual do projeto em C, C++ ou Java.
+Esta pasta guarda materiais de uma versão antiga do Fliperama, desenvolvida em Python para a disciplina PCAP. Ela foi preservada para consulta e histórico; não é a versão atual do projeto em C, C++ ou Java.
 
-## O que esta versão faz
+## O que esta versão fazia
 
-- Oferece três jogos pelo menu: Adivinhe o Número, Pedra-Papel-Tesoura e Par ou Ímpar.
-- Mantém um placar com a quantidade de vezes que cada jogo foi jogado.
-- Permite cadastrar, listar, alterar e excluir jogadores.
-- Guarda os dados em arquivos CSV para reutilizá-los ao iniciar o programa novamente.
+- Oferecia três jogos: Adivinhe o Número, Pedra-Papel-Tesoura e Par ou Ímpar.
+- Mantinha um placar geral e estatísticas por jogador.
+- Incluía funções de cadastro e consulta de jogadores.
+- Separava os dados de jogadores e placares em arquivos.
 
-## Como executar
+## Situação dos arquivos
 
-A partir desta pasta, abra o terminal e execute:
+A documentação foi conferida com os arquivos presentes nesta pasta. Há uma diferença importante em relação à organização esperada de um projeto Python: o arquivo `main.py` atualmente contém código em C, portanto o comando `python3 main.py` não funciona como forma de iniciar esta versão.
 
-```bash
-python3 main.py
-```
+Os arquivos de dados identificados no código são:
 
-## Arquivos
+- `jogadores.py`: usa `jogadores.json` para guardar os cadastros.
+- `placar.py`: usa `placar.csv` para o placar geral.
+- `placar.py`: também usa `placar_jogadores.csv` para as estatísticas individuais.
 
-- `main.py` — controla o menu principal, o placar e as chamadas dos jogos.
-- `telas.py` — ferramentas visuais do programa.
-- `modulos.py` — lógica e validação de entradas.
-- `placar.py` — funções relacionadas aos dados do placar.
-- `jogadores.py` — funções de dados e cadastro dos jogadores.
-- `adivinhe.py` — jogo Adivinhe o Número.
-- `ppt.py` — jogo Pedra-Papel-Tesoura.
-- `parimpar.py` — jogo Par ou Ímpar.
-- `placar.csv` — arquivo que guarda os dados do placar.
-- `jogadores.csv` — arquivo que guarda os dados dos jogadores.
+## Arquivos de apoio
+
+Os módulos antigos incluem `jogadores.py`, `placar.py`, `telas.py`, `modulos.py`, `adivinhe.py`, `ppt.py` e `parimpar.py`. Eles foram mantidos como material histórico. Como a cópia atual apresenta arquivos que não correspondem totalmente à estrutura Python descrita originalmente, esta pasta deve ser consultada como arquivo histórico, não como uma entrega pronta para execução.
 
 ## Etapas de desenvolvimento registradas
 
@@ -37,6 +30,6 @@ python3 main.py
 - Aula 22 — cadastro, busca e armazenamento dos jogadores.
 - Aula 23 — documentação do projeto e preparação da entrega.
 
-## Limitação conhecida nesta versão
+## Limitação conhecida
 
-O uso de vírgulas em nomes de jogadores pode causar problemas no armazenamento em CSV. Esta observação se refere somente a esta versão antiga em Python.
+O armazenamento de jogadores usa JSON, enquanto os placares usam CSV. Essa observação se refere somente a esta versão antiga em Python.
