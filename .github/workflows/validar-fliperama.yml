@@ -26,6 +26,21 @@ jobs:
       - name: Testar inicializacao e saida
         working-directory: fliperama.c
         run: printf "0\n" | ./fliperama
+      - name: Testar jogos e preservar CSV
+        working-directory: fliperama.c
+        shell: bash
+        run: |
+          set -euo pipefail
+          backup=$(mktemp)
+          cp jogadores.csv "$backup"
+          cleanup() { cp "$backup" jogadores.csv; rm -f "$backup"; }
+          trap cleanup EXIT
+          printf "5\nrafael\n1\n7\nrafael\n1\n9\nrafael\n1\n5\n6\nrafael\n-1\n0\n" | ./fliperama > saida-jogos.txt
+          grep -q "CARA OU COROA" saida-jogos.txt
+          grep -q "PEDRA, PAPEL E TESOURA" saida-jogos.txt
+          grep -q "PAR OU IMPAR" saida-jogos.txt
+          grep -q "UNO" saida-jogos.txt
+          rm -f saida-jogos.txt
 
   validar-cpp:
     runs-on: ubuntu-latest
@@ -37,6 +52,21 @@ jobs:
       - name: Testar inicializacao e saida
         working-directory: fliperama-cpp
         run: printf "0\n" | ./fliperama
+      - name: Testar jogos e preservar CSV
+        working-directory: fliperama-cpp
+        shell: bash
+        run: |
+          set -euo pipefail
+          backup=$(mktemp)
+          cp jogadores.csv "$backup"
+          cleanup() { cp "$backup" jogadores.csv; rm -f "$backup"; }
+          trap cleanup EXIT
+          printf "5\nrafael\n1\n7\nrafael\n1\n9\nrafael\n1\n5\n6\nrafael\n-1\n0\n" | ./fliperama > saida-jogos.txt
+          grep -q "CARA OU COROA" saida-jogos.txt
+          grep -q "PEDRA, PAPEL E TESOURA" saida-jogos.txt
+          grep -q "PAR OU IMPAR" saida-jogos.txt
+          grep -q "UNO" saida-jogos.txt
+          rm -f saida-jogos.txt
 
   validar-java:
     runs-on: ubuntu-latest
@@ -57,14 +87,31 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cp jogadores.csv jogadores.csv.backup
+          backup=$(mktemp)
+          cp jogadores.csv "$backup"
           cleanup() {
-            mv jogadores.csv.backup jogadores.csv
-            rm -f -- *.class
+            cp "$backup" jogadores.csv
+            rm -f "$backup" *.class saida-cadastro.txt saida-carregamento.txt
           }
           trap cleanup EXIT
           printf "2\nci-teste\n0\n" | java Fliperama > saida-cadastro.txt
           grep -q "^ci-teste,0$" jogadores.csv
           printf "0\n" | java Fliperama > saida-carregamento.txt
           grep -q "4 jogador(es) carregado(s)." saida-carregamento.txt
-          rm -f saida-cadastro.txt saida-carregamento.txt
+      - name: Testar jogos e preservar CSV
+        working-directory: fliperama-java
+        shell: bash
+        run: |
+          set -euo pipefail
+          backup=$(mktemp)
+          cp jogadores.csv "$backup"
+          cleanup() {
+            cp "$backup" jogadores.csv
+            rm -f "$backup" *.class saida-jogos.txt
+          }
+          trap cleanup EXIT
+          printf "5\nrafael\n1\n7\nrafael\n1\n9\nrafael\n1\n5\n6\nrafael\n-1\n0\n" | java Fliperama > saida-jogos.txt
+          grep -q "CARA OU COROA" saida-jogos.txt
+          grep -q "PEDRA, PAPEL E TESOURA" saida-jogos.txt
+          grep -q "PAR OU IMPAR" saida-jogos.txt
+          grep -q "UNO" saida-jogos.txt
