@@ -1,7 +1,6 @@
-prog-c/*
-!prog-c/*.c
-fliperama-c/fliperama
-prog-cpp/*
-!prog-cpp/*.cpp
-fliperama-cpp/fliperama
+# Executaveis compilados localmente
+/fliperama.c/fliperama
+/fliperama-cpp/fliperama
+
+# Arquivos gerados pela compilacao Java
 *.class
