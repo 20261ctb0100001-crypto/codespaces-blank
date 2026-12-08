@@ -46,14 +46,14 @@ jobs:
           set -euo pipefail
           backup=$(mktemp)
           cp jogadores.csv "$backup"
-          cleanup() { cp "$backup" jogadores.csv; rm -f "$backup"; }
+          cleanup() { cp "$backup" jogadores.csv; rm -f "$backup" saida-jogos.txt; }
           trap cleanup EXIT
           printf "5\nrafael\n1\n7\nrafael\n1\n9\nrafael\n1\n5\n6\nrafael\n-1\n0\n" | ./fliperama > saida-jogos.txt
           grep -q "CARA OU COROA" saida-jogos.txt
           grep -q "PEDRA, PAPEL E TESOURA" saida-jogos.txt
           grep -q "PAR OU IMPAR" saida-jogos.txt
-          grep -q "UNO" saida-jogos.txt
-          rm -f saida-jogos.txt
+          grep -q "Carta no topo:" saida-jogos.txt
+          grep -q "Voce saiu do UNO" saida-jogos.txt
 
   validar-cpp:
     runs-on: ubuntu-latest
@@ -85,14 +85,14 @@ jobs:
           set -euo pipefail
           backup=$(mktemp)
           cp jogadores.csv "$backup"
-          cleanup() { cp "$backup" jogadores.csv; rm -f "$backup"; }
+          cleanup() { cp "$backup" jogadores.csv; rm -f "$backup" saida-jogos.txt; }
           trap cleanup EXIT
           printf "5\nrafael\n1\n7\nrafael\n1\n9\nrafael\n1\n5\n6\nrafael\n-1\n0\n" | ./fliperama > saida-jogos.txt
           grep -q "CARA OU COROA" saida-jogos.txt
           grep -q "PEDRA, PAPEL E TESOURA" saida-jogos.txt
           grep -q "PAR OU IMPAR" saida-jogos.txt
-          grep -q "UNO" saida-jogos.txt
-          rm -f saida-jogos.txt
+          grep -q "Carta no topo:" saida-jogos.txt
+          grep -q "Voce saiu do UNO" saida-jogos.txt
 
   validar-java:
     runs-on: ubuntu-latest
@@ -142,4 +142,5 @@ jobs:
           grep -q "CARA OU COROA" saida-jogos.txt
           grep -q "PEDRA, PAPEL E TESOURA" saida-jogos.txt
           grep -q "PAR OU IMPAR" saida-jogos.txt
-          grep -q "UNO" saida-jogos.txt
+          grep -q "Carta no topo:" saida-jogos.txt
+          grep -q "Voce saiu do UNO" saida-jogos.txt
