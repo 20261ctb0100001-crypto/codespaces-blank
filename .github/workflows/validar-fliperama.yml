@@ -6,6 +6,7 @@ on:
       - "fliperama.c/**"
       - "fliperama-cpp/**"
       - "fliperama-java/**"
+      - "beecrowd/C++/**"
       - ".github/workflows/validar-fliperama.yml"
   pull_request:
     paths:
@@ -144,3 +145,30 @@ jobs:
           grep -q "PAR OU IMPAR" saida-jogos.txt
           grep -q "Carta no topo:" saida-jogos.txt
           grep -q "Voce saiu do UNO" saida-jogos.txt
+
+  validar-beecrowd-cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar todos os exercicios C++
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/beecrowd-bin
+          arquivos=(beecrowd/C++/*.cpp)
+          test -e "${arquivos[0]}"
+          for arquivo in "${arquivos[@]}"; do
+            nome=$(basename "$arquivo" .cpp)
+            echo "Compilando $arquivo"
+            g++ -std=c++17 -Wall -Wextra -pedantic -Werror "$arquivo" -o "/tmp/beecrowd-bin/$nome"
+          done
+      - name: Testar exercicios principais
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(printf "10 9\\n" | /tmp/beecrowd-bin/1001)" = "X = 19"
+          test "$(printf "2.00\\n" | /tmp/beecrowd-bin/1002)" = "A=12.5664"
+          test "$(printf "3 9\\n" | /tmp/beecrowd-bin/1004)" = "PROD = 27"
+          resultado=$(printf "1\\n" | /tmp/beecrowd-bin/1173)
+          printf "%s\\n" "$resultado" | grep -qx "N\\[0\\] = 1"
+          printf "%s\\n" "$resultado" | grep -qx "N\\[9\\] = 512"
