@@ -1,0 +1,70 @@
+name: Validar as tres versoes do Fliperama
+
+on:
+  push:
+    paths:
+      - "fliperama.c/**"
+      - "fliperama-cpp/**"
+      - "fliperama-java/**"
+      - ".github/workflows/validar-fliperama.yml"
+  pull_request:
+    paths:
+      - "fliperama.c/**"
+      - "fliperama-cpp/**"
+      - "fliperama-java/**"
+      - ".github/workflows/validar-fliperama.yml"
+  workflow_dispatch:
+
+jobs:
+  validar-c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar C
+        working-directory: fliperama.c
+        run: gcc -std=c99 -Wall -Wextra -pedantic -Werror fliperama.c -o fliperama
+      - name: Testar inicializacao e saida
+        working-directory: fliperama.c
+        run: printf "0\n" | ./fliperama
+
+  validar-cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar C++
+        working-directory: fliperama-cpp
+        run: g++ -std=c++11 -Wall -Wextra -pedantic -Werror fliperama.cpp -o fliperama
+      - name: Testar inicializacao e saida
+        working-directory: fliperama-cpp
+        run: printf "0\n" | ./fliperama
+
+  validar-java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compilar Java
+        working-directory: fliperama-java
+        run: javac -Xlint:all *.java
+      - name: Testar inicializacao e saida
+        working-directory: fliperama-java
+        run: printf "0\n" | java Fliperama
+      - name: Testar cadastro e persistencia CSV
+        working-directory: fliperama-java
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp jogadores.csv jogadores.csv.backup
+          cleanup() {
+            mv jogadores.csv.backup jogadores.csv
+            rm -f -- *.class
+          }
+          trap cleanup EXIT
+          printf "2\nci-teste\n0\n" | java Fliperama > saida-cadastro.txt
+          grep -q "^ci-teste,0$" jogadores.csv
+          printf "0\n" | java Fliperama > saida-carregamento.txt
+          grep -q "4 jogador(es) carregado(s)." saida-carregamento.txt
+          rm -f saida-cadastro.txt saida-carregamento.txt
