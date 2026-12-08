@@ -2,72 +2,89 @@
 
 ## 1. Sobre o projeto
 
-Este programa é a versão em C++ do Fliperama desenvolvido anteriormente em C na disciplina 2026-PCAP. Ele permite cadastrar jogadores, jogar contra o computador, consultar o ranking e guardar os dados em um arquivo CSV.
+Este é o Fliperama que comecei a fazer em C e depois adaptei para C++. Ele funciona pelo terminal e reúne alguns jogos, além das opções para cadastrar, listar, alterar e excluir jogadores.
 
-O programa possui os jogos Adivinhe o Número, Cara ou Coroa, UNO simplificado, Pedra, Papel e Tesoura e Par ou Ímpar. Também permite listar, alterar e excluir jogadores.
+Os jogos disponíveis são Adivinhe o Número, Cara ou Coroa, UNO simplificado, Pedra, Papel e Tesoura e Par ou Ímpar. O programa também guarda a quantidade de partidas de cada jogador e mostra um ranking.
 
-O ChatGPT foi usado como apoio para adaptar o código para C++, revisar o funcionamento e organizar este README. As decisões e o funcionamento do programa precisam ser compreendidos e explicados pelo estudante.
+Usei o ChatGPT como apoio para tirar dúvidas, revisar partes do código e organizar este README. Mesmo com essa ajuda, preciso entender o que cada parte faz e conseguir explicar o funcionamento do programa.
 
-## 2. Como compilar e executar
+## 2. Como executar
 
-Dentro da pasta `fliperama-cpp`, execute:
+Entre na pasta \`fliperama-cpp\` e compile com:
 
-```bash
+\`\`\`bash
 g++ -std=c++11 -Wall -Wextra -pedantic -Werror fliperama.cpp -o fliperama
+\`\`\`
+
+Depois, execute:
+
+\`\`\`bash
 ./fliperama
-```
+\`\`\`
 
-A compilação deve terminar sem avisos ou erros. O executável `fliperama` é gerado localmente e não deve ser enviado ao GitHub.
+O menu vai aparecer no terminal. O executável é criado no computador e não precisa ser enviado ao GitHub.
 
-## 3. Arquivos
+## 3. Arquivos do projeto
 
-- `fliperama.cpp`: menu, cadastro, jogos, ranking e funções de leitura e gravação.
-- `jogadores.csv`: apelidos e quantidade de partidas de cada jogador, separados por vírgula.
-- `README.md`: instruções, comparação entre C e C++ e autoavaliação.
-- `.gitignore`: impede que o executável compilado seja enviado ao repositório.
+- \`fliperama.cpp\`: contém o menu, os jogos e as funções para cuidar dos jogadores.
+- \`jogadores.csv\`: guarda os apelidos e a quantidade de partidas.
+- \`README.md\`: explica o projeto e como executá-lo.
+- \`.gitignore\`: evita que o executável compilado seja enviado ao GitHub.
 
-## 4. C x C++: o que mudou
+## 4. O que mudou do C para o C++?
 
-| Operação | Arquivo C: `fliperama.c/fliperama.c` | Arquivo C++: `fliperama.cpp` |
+Como eu já tinha feito uma versão em C, aproveitei a ideia e algumas partes da organização. Mas precisei mudar a maneira de trabalhar com textos, listas e arquivos.
+
+| Parte do programa | Em C | Em C++ |
 |---|---|---|
-| Buscar/comparar apelido | linhas 39–42: função `buscar` com `strcmp` | linhas 74–78: função `buscar` com `==` para comparar strings |
-| Cadastrar jogador | linhas 131–164: função `cadastrar`; grava com `strcpy` na linha 160 | linhas 131–148: função `cadastrar`; adiciona com `push_back` nas linhas 144–145 |
-| Listar jogadores | linha 167: início de `listar` | linha 151: início de `listar` |
-| Excluir jogador | linha 181: início de `excluir` | linha 165: início de `excluir` |
-| Salvar CSV | linhas 125–136: função `salvar`, usando `fopen` e `fprintf` | linhas 84–97: função `salvar`, usando `ofstream` |
-| Carregar CSV | linha 92: início de `carregar`, usando `fopen` | linha 98: início de `carregar`, usando `ifstream` |
-| Ranking | Esta versão em C não possui a função `ranking` | linha 462: início de `ranking` |
+| Comparar apelidos | \`strcmp\` | \`==\` com \`string\` |
+| Guardar apelidos | Vetor de caracteres | \`vector<string>\` |
+| Adicionar jogadores | Manipulação manual do vetor | \`push_back\` |
+| Salvar dados | \`fopen\` e \`fprintf\` | \`ofstream\` |
+| Ler dados | \`fopen\` e leitura com funções de C | \`ifstream\` |
+| Ranking | Não existia nesta versão | Função \`ranking\` |
 
-Os números indicam onde cada função ou operação aparece nas versões consultadas. Eles podem mudar quando o código for editado.
+Algumas funções também podem ser encontradas nestas linhas:
 
-Na versão C++, os dois vetores precisam manter as mesmas posições para que cada apelido continue associado à quantidade correta de partidas.
+| Função | C | C++ |
+|---|---:|---:|
+| Buscar jogador | 39 | 74 |
+| Carregar dados | 92 | 99 |
+| Salvar dados | 125 | 84 |
+| Cadastrar jogador | 139 | 131 |
+| Adicionar apelido | 160 (\`strcpy\`) | 144 (\`push_back\`) |
+| Listar jogadores | 167 | 151 |
+| Excluir jogador | 181 | 165 |
+| Ranking | Não tinha | 462 |
 
-## 5. O que o C++ decidiu por mim
+Os números indicam onde as funções ou operações aparecem nos arquivos atuais. Eles podem mudar se o código for editado.
 
-Ao adaptar o projeto para C++, algumas escolhas da linguagem mudaram a forma de organizar o programa:
+## 5. O que achei mais interessante
 
-1. **Strings:** usei `string` para guardar e comparar apelidos, em vez de manipular arrays de caracteres com funções como `strcmp` e `strcpy`.
-2. **Vetores dinâmicos:** usei dois `vector` paralelos, um para apelidos e outro para partidas. Por isso, cadastro e exclusão precisam alterar os dois na mesma posição.
-3. **Referências:** as funções que recebem os vetores por referência podem modificar os dados originais, sem trabalhar apenas com cópias.
-4. **Arquivos:** usei `ifstream` para leitura e `ofstream` para gravação do CSV.
-5. **Ranking:** a função cria uma lista de índices para ordenar a classificação sem alterar a ordem original dos vetores.
+Uma das coisas que achei interessante foi usar \`string\` para trabalhar com os apelidos. No C, eu precisava lidar diretamente com arrays de caracteres; no C++, essa parte ficou mais simples.
 
-Essas escolhas facilitam algumas tarefas, mas também exigem cuidado para manter os dois vetores sincronizados. O ChatGPT foi utilizado como apoio na adaptação e revisão; preciso conseguir explicar cada uma dessas decisões e demonstrar o funcionamento do programa.
+Também usei \`vector\`, que facilita adicionar e remover jogadores. No meu código, os apelidos e as partidas ficam em dois vetores separados, então preciso manter as posições deles alinhadas.
 
-## 6. Autoavaliação
+Outra parte foi salvar e carregar os dados usando \`ofstream\` e \`ifstream\`. Assim, os jogadores continuam registrados quando o programa é fechado e aberto novamente.
 
-| Critério | Minha reflexão | Onde conferir |
-|---|---|---|
-| Estrutura, compilação e Git | Preciso verificar a compilação e manter os arquivos-fonte separados dos executáveis. | Seção 2 e histórico do repositório. |
-| Cadastro e vetores | O cadastro precisa adicionar apelido e partidas na mesma posição. | Função `cadastrar`, linhas 131 e 144–145. |
-| Jogos e operações | O menu reúne os jogos e as operações de cadastro. | Menu e funções de cada jogo. |
-| Persistência e ranking | O CSV preserva os dados; o ranking usa índices para não reordenar os cadastros originais. | Funções `salvar`, `carregar` e `ranking`. |
-| Documentação | A tabela e as explicações devem ser conferidas com o código atual. | Este README. |
+O ranking também foi uma novidade nessa versão. Ele organiza a classificação usando os índices dos jogadores, sem mudar a ordem original dos vetores.
 
-Esta autoavaliação registra o que preciso conferir e explicar; não representa uma nota atribuída pelo professor.
+## 6. Minha avaliação
 
-## 7. O que continua comigo da versão em C
+Acho que consegui avançar bastante ao passar o projeto de C para C++. Pratiquei listas, textos, arquivos, funções e a organização do programa.
 
-A versão em C++ mantém a ideia principal do projeto anterior: cadastrar jogadores, oferecer jogos no terminal e preservar os dados em um arquivo CSV. Também continuam importantes a validação das entradas, a organização do menu e a separação do programa em funções.
+Ainda tenho coisas para aprender, principalmente testar melhor todas as opções e explicar cada parte do código sem depender da documentação. Esta tabela é minha forma de conferir o que já implementei e o que preciso continuar estudando.
 
-A principal mudança foi a forma de representar e manipular os dados. Em C, usei vetores de tamanho definido e funções para trabalhar com strings e arquivos. Em C++, passei a usar `string`, `vector`, referências e os fluxos `ifstream` e `ofstream`. Essa comparação me ajuda a identificar o que foi mantido e o que mudou ao trocar de linguagem.
+| Parte | O que consegui fazer |
+|---|---|
+| Cadastro | Criar, listar, alterar e excluir jogadores. |
+| Jogos | Reunir cinco jogos no menu. |
+| Salvamento | Guardar os dados dos jogadores em CSV. |
+| Ranking | Mostrar os jogadores de acordo com as partidas. |
+| Aprendizado | Conhecer recursos do C++ e comparar com o que usei em C. |
+
+## 7. Conclusão
+
+Gostei de continuar o projeto em C++, porque pude aproveitar a ideia da versão em C e aprender outras maneiras de fazer as mesmas tarefas.
+
+Algumas partes deram mais trabalho na hora de adaptar, mas fui entendendo melhor como usar \`string\`, \`vector\` e os arquivos. Sei que ainda preciso praticar, mas esse projeto me ajudou a conhecer melhor a linguagem e a organizar um programa maior.
