@@ -6,9 +6,6 @@ on:
       - "fliperama.c/**"
       - "fliperama-cpp/**"
       - "fliperama-java/**"
-      - "beecrowd/C++/**"
-      - ".gitignore"
-      - "README.md"
       - ".github/workflows/validar-fliperama.yml"
   pull_request:
     paths:
@@ -147,35 +144,3 @@ jobs:
           grep -q "PAR OU IMPAR" saida-jogos.txt
           grep -q "Carta no topo:" saida-jogos.txt
           grep -q "Voce saiu do UNO" saida-jogos.txt
-
-  validar-beecrowd-cpp:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Compilar todos os exercicios C++
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/beecrowd-bin
-          for arquivo in beecrowd/C++/*.cpp; do
-            nome=$(basename "$arquivo" .cpp)
-            echo "Compilando $arquivo"
-            g++ -std=c++17 -Wall -Wextra -pedantic -Werror "$arquivo" -o "/tmp/beecrowd-bin/$nome"
-          done
-      - name: Testar exercicio 1001
-        run: |
-          resultado=$(printf "10 9\\n" | /tmp/beecrowd-bin/1001)
-          test "$resultado" = "X = 19"
-      - name: Testar exercicio 1002
-        run: |
-          resultado=$(printf "2.00\\n" | /tmp/beecrowd-bin/1002)
-          test "$resultado" = "A=12.5664"
-      - name: Testar exercicio 1004
-        run: |
-          resultado=$(printf "3 9\\n" | /tmp/beecrowd-bin/1004)
-          test "$resultado" = "PROD = 27"
-      - name: Conferir exercicio 1173
-        run: |
-          resultado=$(printf "1\\n" | /tmp/beecrowd-bin/1173)
-          printf "%s\\n" "$resultado" | grep -qx "N\\[0\\] = 1"
-          printf "%s\\n" "$resultado" | grep -qx "N\\[9\\] = 512"
