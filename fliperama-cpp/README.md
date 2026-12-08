@@ -42,37 +42,26 @@ Os numeros indicam onde cada funcao ou operacao aparece nas versoes atuais dos a
 
 Na versao C++, os dois vectors precisam manter a mesma posicao para que cada apelido continue associado ao numero correto de partidas.
 
-## 5. O que continua comigo
+## 5. O que o C++ decidiu por mim
 
-Mesmo com os recursos do C++, algumas responsabilidades continuam comigo:
+Ao adaptar o projeto para C++, algumas escolhas da linguagem mudaram a forma de organizar o programa:
 
-1. **Manter os dados relacionados:** `apelidos` e `partidas` sao vectors separados. Quando cadastro, altero ou excluo um jogador, preciso atualizar os dois na mesma posicao.
-2. **Validar as entradas:** usar `string` e `vector` facilita o trabalho, mas ainda preciso conferir se o apelido e valido, se nao esta repetido e se a opcao digitada esta dentro do intervalo permitido.
+1. **Strings:** usei `string` para guardar e comparar apelidos, em vez de manipular arrays de caracteres com funcoes como `strcmp` e `strcpy`.
+2. **Vectors:** usei dois vectors paralelos, um para apelidos e outro para partidas. Por isso, cadastro e exclusao precisam alterar os dois na mesma posicao.
+3. **Referencias:** as funcoes que recebem os vectors por referencia podem modificar os dados originais, sem trabalhar apenas com copias.
+4. **Arquivos:** usei `ifstream` para leitura e `ofstream` para gravacao do CSV.
+5. **Ranking:** a funcao cria uma lista de indices para ordenar a classificacao sem alterar a ordem original dos vectors.
 
-Exemplo de execucao no terminal:
-
-```text
-3 jogador(es) carregado(s).
-========================================
-             FLIPERAMA EM C++
-========================================
-Desenvolvido por: Rafael Glinski de Oliveira
-[1] Adivinhe o Numero
-[2] Cadastrar jogador
-[3] Listar jogadores
-...
-[10] Ranking
-[0] Salvar e sair
-```
+Essas escolhas facilitam algumas tarefas, mas tambem exigem cuidado para manter os dois vectors sincronizados. O ChatGPT foi utilizado como apoio na adaptacao e revisao; preciso conseguir explicar cada uma dessas decisoes e demonstrar o funcionamento do programa.
 
 ## 6. Autoavaliacao
 
-| Criterio | Autoavaliacao | Onde se prova |
+| Criterio | Minha reflexao | Onde conferir |
 |---|---|---|
-| 1. Estrutura, compilacao e Git | A | O codigo compila com o comando da secao 2; o executavel e ignorado pelo Git; o projeto possui historico de commits. |
-| 2. Cadastro com vectors e referencias | A | `cadastrar` recebe os vectors por referencia (linha 131) e adiciona dados com `push_back` (linha 144). |
-| 3. Jogos e operacoes | A | O menu oferece jogos, alem de `excluir` (linha 165), `alterar` (linha 193) e Par ou Impar. |
-| 4. Persistencia e ranking | A | `salvar` usa `ofstream` (linha 84), `carregar` usa `ifstream` (linha 99) e `ranking` organiza indices sem mudar a ordem original dos vectors (linha 462). |
-| 5. Documentacao e comparacao | A | Este README tem seis secoes, tabela comparativa C x C++, a secao “O que continua comigo” e exemplo de execucao. |
+| Estrutura, compilacao e Git | Preciso verificar a compilacao e manter os arquivos-fonte separados dos executaveis. | Secao 2 e historico do repositorio. |
+| Cadastro e vectors | O cadastro precisa adicionar apelido e partidas na mesma posicao. | Funcao `cadastrar`, linhas 131 e 144–145. |
+| Jogos e operacoes | O menu reune os jogos e as operacoes de cadastro. | Menu e funcoes de cada jogo. |
+| Persistencia e ranking | O CSV preserva os dados; o ranking usa indices para nao reordenar os cadastros originais. | Funcoes `salvar`, `carregar` e `ranking`. |
+| Documentacao | A tabela e as explicacoes devem ser conferidas com o codigo atual. | Este README. |
 
-Os conceitos acima sao minha autoavaliacao do trabalho, nao uma nota atribuida pelo professor.
+Esta autoavaliacao registra o que preciso conferir e explicar; nao representa uma nota atribuida pelo professor.
