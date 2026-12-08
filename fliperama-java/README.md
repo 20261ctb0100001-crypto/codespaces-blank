@@ -1,19 +1,14 @@
 # Fliperama em Java — MeuApp v5.0
 
-## Sobre
+## 1. Sobre o projeto
 
-Projeto de terminal da disciplina 2026-PCAP. O programa permite cadastrar jogadores, jogar, acompanhar partidas, alterar cadastros e consultar o ranking.
+Este projeto de terminal foi desenvolvido para a disciplina 2026-PCAP. Ele reúne cadastro de jogadores, jogos contra o computador, registro de partidas, alteração e exclusão de cadastros e ranking.
 
-**Autor do projeto:** Rafael Glinski de Oliveira
+**Autor do projeto:** Rafael Glinski de Oliveira.
 
-## Requisitos
+## 2. Como compilar e executar
 
-- Java JDK instalado.
-- Comandos `java` e `javac` disponíveis no terminal.
-
-O projeto usa somente a biblioteca padrão do Java.
-
-## Como executar
+É necessário ter o JDK instalado, com os comandos `java` e `javac` disponíveis.
 
 Na raiz do repositório:
 
@@ -27,52 +22,45 @@ Dentro da pasta `fliperama-java`:
 bash executar.sh
 ```
 
-O script compila os arquivos, inicia o programa e remove os arquivos `.class` ao encerrar.
+O script compila os arquivos Java, inicia o programa e remove os arquivos `.class` ao terminar.
 
-## Arquivos
+## 3. Arquivos e funcionalidades
 
-- `Fliperama.java`: menu, jogos, cadastro, consulta, alteração, exclusão, ranking e persistência.
-- `Jogador.java`: dados e operações básicas de cada jogador.
-- `executar.sh`: compilação e execução.
-- `.gitignore` (na raiz do repositório): ignora arquivos gerados e dados locais.
-- `README.md`: documentação.
+- `Fliperama.java`: menu, cadastro, consulta, alteração, exclusão, jogos, ranking e salvamento.
+- `Jogador.java`: classe que representa cada jogador e registra partidas ou troca o apelido.
+- `executar.sh`: compila e executa o programa.
+- `jogadores.csv`: guarda os apelidos e a quantidade de partidas.
+- `.gitignore`: ignora arquivos `.class` gerados pela compilação.
 
-## Menu
+O menu oferece Adivinhe o Número, Cara ou Coroa, UNO simplificado, Pedra-Papel-Tesoura e Par ou Ímpar. Também permite cadastrar, listar, excluir e alterar jogadores, além de consultar o ranking.
 
-| Opção | Função |
-|---|---|
-| 1 | Adivinhe o Número |
-| 2 | Cadastrar jogador |
-| 3 | Listar jogadores |
-| 4 | Excluir jogador |
-| 5 | Cara ou Coroa |
-| 6 | UNO simplificado |
-| 7 | Pedra, Papel e Tesoura |
-| 8 | Alterar apelido |
-| 9 | Par ou Ímpar |
-| 10 | Ranking |
-| 0 | Salvar e sair |
+## 4. Comparação entre C++ e Java
 
-É necessário cadastrar um jogador antes de iniciar uma partida.
+A tabela compara as versões atuais dos arquivos deste repositório. Os números indicam as linhas em que cada operação começa ou aparece.
 
-## Organização dos dados
+| Operação | C++: `fliperama.cpp` | Java: `Fliperama.java` |
+|---|---:|---:|
+| Buscar apelido | linha 74: função `buscar`; comparação de `string` na linha 76 | linha 58: função `buscar`; comparação com `equals()` na linha 60 |
+| Cadastrar jogador | linha 131: função `cadastrar`; adiciona nos dois vectors nas linhas 144–145 | linha 114: função `cadastrar`; adiciona um objeto na lista na linha 126 |
+| Excluir jogador | linha 165: função `excluir`; remove dos dois vectors nas linhas 187–188 | linha 142: função `excluir`; remove da lista na linha 157 |
+| Salvar e carregar CSV | linha 84: função `salvar`; linha 98: função `carregar` | linha 75: função `salvar`; linha 86: função `carregar` |
+| Registrar uma partida | o contador é atualizado no vector `partidas` dentro das funções dos jogos | linha 182: função `registrarPartida`; a classe `Jogador` incrementa o contador na linha 17 de `Jogador.java` |
+| Ranking | linha 462: função `ranking`; cria uma ordem de índices a partir da linha 463 | linha 341: função `ranking`; copia a lista na linha 347 e ordena a cópia na linha 348 |
 
-A lista de jogadores utiliza `ArrayList<Jogador>`. Cada jogador possui um apelido e a quantidade de partidas registradas. A classe `Jogador` oferece operações para registrar uma partida e trocar o apelido.
+Em C++, os apelidos e as quantidades de partidas ficam em dois vectors paralelos. Em Java, cada objeto `Jogador` reúne o apelido e a quantidade de partidas, e os objetos ficam em um `ArrayList`.
 
-A busca de apelidos utiliza `equals()`, que compara o conteúdo dos textos. O método `size()` informa quantos jogadores estão cadastrados. O ranking organiza uma cópia da lista pela quantidade de partidas, sem mudar a ordem original dos cadastros.
+## 5. Decisões da versão em Java
 
-## Salvamento
+Uma decisão importante foi representar cada cadastro com um objeto da classe `Jogador`. Assim, o apelido e a quantidade de partidas ficam juntos, em vez de depender de duas listas separadas.
 
-Os dados ficam no arquivo local `jogadores.csv`. O programa carrega os registros ao iniciar e salva as alterações durante a execução. Cada linha contém o apelido e o total de partidas, separados por vírgula.
+Também usei `ArrayList` porque a quantidade de jogadores pode aumentar ou diminuir durante a execução. Para procurar um apelido, o programa usa `equals()`, que compara o conteúdo dos textos. No ranking, uma cópia da lista é ordenada, preservando a ordem original do cadastro.
 
-Exemplo:
+O arquivo `jogadores.csv` guarda os dados entre execuções. O programa carrega os registros ao iniciar e salva as alterações durante o uso.
 
-```csv
-Rafael,3
-```
+## 6. Autoavaliação e ferramentas de apoio
 
-O arquivo é criado na pasta de execução e não precisa ser enviado ao repositório.
+Com este projeto, pratiquei classes e objetos, listas dinâmicas, métodos, validação de entradas, leitura e gravação de arquivos e organização de dados. A comparação com C++ ajudou a perceber a diferença entre manter dados em vectors paralelos e reuni-los em objetos.
 
-## Apoio no desenvolvimento
+Ainda preciso praticar mais os testes de cada jogo e explicar com minhas palavras as decisões do código. O ChatGPT foi utilizado como apoio para revisar trechos, esclarecer dúvidas e organizar a documentação. As sugestões precisam ser compreendidas e conferidas pelo estudante; este registro não substitui a explicação individual do funcionamento do programa.
 
-Ferramentas de apoio, incluindo inteligência artificial, foram utilizadas na revisão e reorganização do projeto.
+Os números de linha desta tabela correspondem aos arquivos atuais e podem mudar quando o código for editado.
