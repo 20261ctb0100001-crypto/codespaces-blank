@@ -26,6 +26,19 @@ jobs:
       - name: Testar inicializacao e saida
         working-directory: fliperama.c
         run: printf "0\n" | ./fliperama
+      - name: Testar cadastro e persistencia CSV
+        working-directory: fliperama.c
+        shell: bash
+        run: |
+          set -euo pipefail
+          backup=$(mktemp)
+          cp jogadores.csv "$backup"
+          cleanup() { cp "$backup" jogadores.csv; rm -f "$backup" saida-cadastro.txt saida-carregamento.txt; }
+          trap cleanup EXIT
+          printf "2\nci-teste\n0\n" | ./fliperama > saida-cadastro.txt
+          grep -q "^ci-teste,0$" jogadores.csv
+          printf "0\n" | ./fliperama > saida-carregamento.txt
+          grep -q "4 jogador(es) carregado(s)." saida-carregamento.txt
       - name: Testar jogos e preservar CSV
         working-directory: fliperama.c
         shell: bash
@@ -52,6 +65,19 @@ jobs:
       - name: Testar inicializacao e saida
         working-directory: fliperama-cpp
         run: printf "0\n" | ./fliperama
+      - name: Testar cadastro e persistencia CSV
+        working-directory: fliperama-cpp
+        shell: bash
+        run: |
+          set -euo pipefail
+          backup=$(mktemp)
+          cp jogadores.csv "$backup"
+          cleanup() { cp "$backup" jogadores.csv; rm -f "$backup" saida-cadastro.txt saida-carregamento.txt; }
+          trap cleanup EXIT
+          printf "2\nci-teste\n0\n" | ./fliperama > saida-cadastro.txt
+          grep -q "^ci-teste,0$" jogadores.csv
+          printf "0\n" | ./fliperama > saida-carregamento.txt
+          grep -q "4 jogador(es) carregado(s)." saida-carregamento.txt
       - name: Testar jogos e preservar CSV
         working-directory: fliperama-cpp
         shell: bash
