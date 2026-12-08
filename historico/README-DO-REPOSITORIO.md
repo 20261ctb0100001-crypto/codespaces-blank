@@ -1,13 +1,17 @@
 # Documentação do repositório
 
-Este repositório reúne exercícios de programação, o projeto Fliperama em C e materiais históricos do curso técnico de Tecnologia da Informação.
+Este repositório reúne exercícios de programação, as versões do projeto Fliperama em C, C++ e Java e materiais históricos do curso técnico de Tecnologia da Informação.
 
 ## Organização principal
 
 - `beecrowd/C/`: exercícios resolvidos em C.
+- `beecrowd/C++/`: exercícios resolvidos em C++.
 - `beecrowd/Python/`: exercícios resolvidos em Python.
-- `fliperama.c/`: projeto atual do Fliperama, com código-fonte, dados, configurações e versões anteriores.
+- `fliperama.c/`: versão atual do Fliperama em C, com código-fonte, dados e versões anteriores.
+- `fliperama-cpp/`: versão do Fliperama em C++.
+- `fliperama-java/`: versão do Fliperama em Java.
 - `historico/`: materiais de aulas, estudos, dados antigos e documentação complementar.
+- `.github/workflows/`: automações de validação do projeto.
 
 ## Fliperama em C
 
@@ -17,17 +21,19 @@ Para executar no GitHub Codespaces ou Linux:
 
 ```bash
 cd /workspaces/codespaces-blank/fliperama.c
-gcc -Wall -Wextra -std=c99 fliperama.c -o fliperama && ./fliperama
+gcc -std=c99 -Wall -Wextra -pedantic -Werror fliperama.c -o fliperama
+./fliperama
 ```
 
-No Windows com MinGW:
+Consulte `fliperama.c/README.md` para as instruções e funcionalidades detalhadas da versão em C.
 
-```bash
-gcc -Wall -Wextra -std=c99 fliperama.c -o fliperama.exe
-fliperama.exe
-```
+## Fliperama em C++
 
-Consulte `fliperama.c/README.md` para as instruções e funcionalidades detalhadas do projeto.
+O código da versão em C++ está em `fliperama-cpp/fliperama.cpp`. Entre na pasta `fliperama-cpp/` e siga as instruções de `fliperama-cpp/README.md` para compilar e executar.
+
+## Fliperama em Java
+
+O código da versão em Java está em `fliperama-java/Fliperama.java`, acompanhado da classe `Jogador.java` e do script `executar.sh`. Consulte `fliperama-java/README.md` para executar o programa.
 
 ## Exercícios Beecrowd
 
