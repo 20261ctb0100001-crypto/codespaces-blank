@@ -81,7 +81,7 @@ jobs:
         run: javac -Xlint:all *.java
       - name: Testar inicializacao e saida
         working-directory: fliperama-java
-        run: printf "0\n" | java Fliperama
+        run: printf "0\n" | bash executar.sh
       - name: Testar cadastro e persistencia CSV
         working-directory: fliperama-java
         shell: bash
@@ -94,6 +94,7 @@ jobs:
             rm -f "$backup" *.class saida-cadastro.txt saida-carregamento.txt
           }
           trap cleanup EXIT
+          javac -Xlint:all *.java
           printf "2\nci-teste\n0\n" | java Fliperama > saida-cadastro.txt
           grep -q "^ci-teste,0$" jogadores.csv
           printf "0\n" | java Fliperama > saida-carregamento.txt
