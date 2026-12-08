@@ -31,7 +31,7 @@ A compilação deve terminar sem avisos ou erros. O executável `fliperama` é g
 | Operação | Arquivo C: `fliperama.c/fliperama.c` | Arquivo C++: `fliperama.cpp` |
 |---|---|---|
 | Buscar/comparar apelido | linhas 39–42: função `buscar` com `strcmp` | linhas 74–78: função `buscar` com `==` para comparar strings |
-| Cadastrar jogador | linhas 139–164: função `cadastrar`; grava com `strcpy` na linha 160 | linhas 131–148: função `cadastrar`; adiciona com `push_back` nas linhas 144–145 |
+| Cadastrar jogador | linhas 131–164: função `cadastrar`; grava com `strcpy` na linha 160 | linhas 131–148: função `cadastrar`; adiciona com `push_back` nas linhas 144–145 |
 | Listar jogadores | linha 167: início de `listar` | linha 151: início de `listar` |
 | Excluir jogador | linha 181: início de `excluir` | linha 165: início de `excluir` |
 | Salvar CSV | linhas 125–136: função `salvar`, usando `fopen` e `fprintf` | linhas 84–97: função `salvar`, usando `ofstream` |
