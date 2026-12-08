@@ -57,8 +57,8 @@ Também usei \`ArrayList\` porque a quantidade de jogadores pode aumentar ou dim
 
 O arquivo \`jogadores.csv\` guarda os dados entre execuções. O programa carrega os registros ao iniciar e salva as alterações durante o uso.
 
-## 6. Autoavaliação e ferramentas de apoio
+## 6. Autoavaliação
 
 Com este projeto, pratiquei classes e objetos, listas dinâmicas, métodos, validação de entradas, leitura e gravação de arquivos e organização de dados. A comparação com C++ ajudou a perceber a diferença entre manter dados em vetores paralelos e reuni-los em objetos.
 
-Ainda preciso praticar mais os testes de cada jogo e explicar com minhas palavras as decisões do código. O ChatGPT foi utilizado como apoio para revisar trechos, esclarecer dúvidas e organizar a documentação. As sugestões precisam ser compreendidas e conferidas por mim; este registro não substitui a explicação individual do funcionamento do programa.
+Ainda preciso praticar mais os testes de cada jogo e explicar com minhas palavras as decisões do código.
